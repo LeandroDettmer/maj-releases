@@ -1,6 +1,6 @@
 # MAJ Privacy Policy
 
-Last updated: November 11, 2026
+Last updated: December 23, 2026
 
 This policy covers the **MAJ browser extension** (Chrome Web Store) and the **MAJ Desktop** app
 (downloaded from https://github.com/LeandroDettmer/maj-releases). MAJ is a bug recorder: it records
@@ -8,7 +8,8 @@ what happens on a page while you reproduce a bug, so you can hand the recording 
 
 **In short:** MAJ captures only while a recording or Instant Replay is active. What it captures stays
 on your computer. MAJ has no analytics, no ads, and does not sell or share your data. Nothing leaves
-your computer unless you choose to share a recording with a server you set up yourself.
+your computer unless you choose to share a recording with a server you set up yourself, or to save
+it to your own WEGnology / Losant application, by a click each time.
 
 ## 1. When the extension captures anything
 
@@ -16,14 +17,14 @@ The extension captures nothing while it is idle. Its capture code is added to a 
 session starts, and stops capturing when the session stops. A session starts only in one of these
 ways:
 
-- You click **Record this tab** or **Instant Replay** in the extension popup. Only that tab is
-  captured.
+- You click **Record this tab** or **Instant Replay** in the extension popup, or press the extension's
+  keyboard shortcut. Only that tab is captured.
 - You start a screen recording in MAJ Desktop. The extension then captures the browser tab that is
   active, and switches to whichever tab you make active, until the desktop recording stops.
 
 The capture code runs only in the tab's top-level page, not inside embedded frames. The toolbar
 badge shows
-**REC** or **IR** whenever a session is active.
+**REC** or **IR** whenever a session is active (**II** while a recording is paused).
 
 While idle, the extension keeps a local connection open to MAJ Desktop (if it is installed) so the
 app can see that the extension is present and ask it to start. Over that idle connection the
@@ -48,13 +49,15 @@ From the captured tab:
 - **Your actions on the page:** clicks (which element, plus up to 80 characters of its visible
   label), that a form field changed (never what you typed), the Enter, Escape and Tab keys, form
   submissions, and the scroll position.
+- **Markers:** the moments you mark in the popup or with the recording controls on the page, with the
+  note you type in the popup, if any.
 - **Device details:** operating system, browser name and version, window size and language.
 - **Page structure (Instant Replay only):** the page's structure and visible text, recorded with the
   open-source rrweb library so the moment can be replayed. All form field values are masked, and
   canvas content is not recorded. Instant Replay keeps only the last two minutes in memory and
   discards everything else; nothing is saved unless you click **Save last 2 minutes**.
 - **Tab video and audio (only without MAJ Desktop):** when MAJ Desktop is not connected, a
-  recording you start from the popup also records the video and sound of that tab.
+  recording you start from the popup or the shortcut also records the video and sound of that tab.
 
 The extension does not read cookies, passwords you type, other tabs, your browsing history, or
 pages you visit while no session is active.
@@ -86,20 +89,55 @@ session data that is otherwise masked: the headers listed above, fields named li
 stays masked even then (e-mail addresses, phone numbers, card numbers and `card`/`cvv` fields,
 CPF/CNPJ/SSN), and values typed into form fields are still never recorded. A recording made with it
 on can let anyone who has the file sign in as you; use it with test accounts. Like everything
-else, that data stays on your computer unless you share the recording.
+else, that data stays on your computer unless you share the recording or save it to WEGnology; the
+extension asks for your approval every time before it hands a recording made with it on to the MAJ
+web app (section 4).
 
 ## 4. Where the data goes
 
 - **With MAJ Desktop installed:** the extension sends the session to the MAJ Desktop app on the
   same computer through Chrome's native messaging (a local channel, not the internet). The app saves
   it as files in its own folder on your computer.
-- **Without MAJ Desktop:** the extension keeps the session in memory and, when you stop, offers a
-  `.maj` file that you download to your computer.
+- **Without MAJ Desktop:** the extension stores finished recordings on your computer, in its own
+  storage inside your browser profile, so that closing the browser does not lose them. Each one is
+  deleted when you save it to WEGnology in the MAJ web app, when you discard it in the popup, or after
+  7 days, whichever comes first. They are not encrypted: someone who can use your browser profile can
+  open them. At most 1 GB is stored; when there is no room, a new recording is kept only in memory and
+  the popup tells you. You can download each one as a `.maj` file.
+- **Never written to disk by the extension:** recordings made with "Capture credentials" on, and
+  recordings of Incognito windows. They are kept only in memory and are lost when the browser closes,
+  unless you download or save them.
+- **Review in the MAJ web app:** without MAJ Desktop, each recording you finish opens a page of the
+  MAJ web app in your browser, where you can remove parts of it, give it a title and a description,
+  and save or download it. The extension hands the recording to that page inside your browser, only
+  at the web app addresses built into it, and only after you approve the site in a window of the
+  extension: the first time for a site, and every time for a recording made with "Capture
+  credentials" on. You can revoke the approval in the popup. Opening the page, or approving it,
+  uploads nothing: editing happens in your browser. While you edit, the page keeps the title, the
+  description and the positions of the removed parts (not the recording) in the browser's storage, so
+  that you do not lose them; they are deleted when you save, or after seven days when you next review
+  a recording. The version in the Chrome Web Store has no web app address built in yet, so it only
+  offers the download.
+- **Save to WEGnology (optional):** in the MAJ web app you can connect your own WEGnology / Losant
+  application (API address, application ID and access token). When you click **Save and copy link**,
+  the web app uploads that one recording, as you edited it, over HTTPS to the private files of that
+  application, using that API address and the file storage it points to. Parts you removed are not in
+  the uploaded file. Nothing is uploaded without that click. The application is operated by you or your
+  organization, not by the MAJ project, and its provider's own privacy policy applies. The access
+  token stays in the web app's storage in your browser; the extension never receives it.
 
-The extension itself sends nothing to the internet: it has no servers, no analytics, and does not
-load remote code. The extension stores only two small things in the browser: the state of the
-current session (ID, tab, start time and page title) so a session survives the extension's
-background worker restarting, and your "Capture all network resources" setting.
+The extension itself sends nothing to the internet: it has no servers, no analytics, and does not load
+remote code. The extension stores only these things in the browser:
+
+- finished recordings that you have not saved or discarded yet, for up to 7 days, as described above;
+- the state of the current session (ID, tab, start time, page title and whether credentials are
+  kept) so a session survives the extension's background worker restarting;
+- your settings: "Capture all network resources", "Capture credentials" and the popup theme;
+- the address of the web app you approved, until you revoke it, and, until the browser closes, which
+  recordings you approved or refused to hand over and the tabs they opened in.
+
+Earlier versions could keep a WEGnology access token in the extension. This version deletes it when the
+extension is updated.
 
 ## 5. MAJ Desktop
 
@@ -124,16 +162,21 @@ that tool's own policy.
 ## 6. What MAJ does not do
 
 - No analytics, telemetry, tracking or advertising.
-- No sale, rental or transfer of your data to anyone.
+- No sale or rental of your data, and no transfer of it to anyone except the uploads you ask for.
 - No use of your data for anything other than making the recordings you ask for.
 - No use or transfer of your data to determine creditworthiness or for lending purposes.
 
 ## 7. Keeping and deleting data
 
-Recordings live only on your computer (in MAJ Desktop's data folder, or wherever you saved a `.maj`
-file) until you delete them. Deleting a recording in MAJ Desktop, or deleting the `.maj` file,
-removes it. A recording you shared to your own server stays there until it is deleted on that
-server. Uninstalling the extension removes the small amount of data it keeps in the browser.
+Recordings live only on your computer: in MAJ Desktop's data folder or wherever you saved a `.maj`
+file, until you delete them, and in the extension's own storage for up to 7 days. Deleting a recording in
+MAJ Desktop, deleting the `.maj` file, or discarding a recording in the extension's popup removes it. If
+the browser is closed when the 7 days end, the extension deletes the recording the next time the browser
+runs. After a deletion, the browser's internal storage log may keep a recording's random ID, file name,
+date and size for a while, but not its content or title. A recording you shared to your own server stays there until it is deleted on that
+server, and one you saved to WEGnology stays in your application's private files until it is deleted
+there; the extension cannot delete it. Uninstalling the extension removes
+everything it keeps in the browser, including recordings you have not saved.
 
 ## 8. Children
 
